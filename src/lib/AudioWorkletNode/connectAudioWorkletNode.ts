@@ -1,5 +1,5 @@
 export function connectAudioWorkletNode(
-  sourceNode: AudioNode,
+  sourceNode: AudioWorkletNode,
   destinationNode: AudioNode,
   output?: number | undefined,
   input?: number | undefined

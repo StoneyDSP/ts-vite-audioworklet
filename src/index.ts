@@ -1,15 +1,18 @@
-import {
-  audioContextOptions,
-  audioWorkletNodeOptions,
-  workletOptions,
-} from "#options.json";
+import options from "#options.json";
 import { Launch } from "./Launch";
 
-import workletUrl from "./processors/white-noise-processor?worker&url";
+import multiWaveOscProcessorWorkletUrl from "./processors/multi-wave-osc-processor?worker&url";
+import whiteNoiseProcessorWorkletUrl from "./processors/white-noise-processor?worker&url";
 
-void Launch(workletUrl, "white-noise-processor", {
-  audioContextOptions: audioContextOptions satisfies AudioContextOptions,
-  workletOptions: workletOptions satisfies WorkletOptions,
-  audioWorkletNodeOptions:
-    audioWorkletNodeOptions satisfies AudioWorkletNodeOptions,
-});
+const scene = {
+  "white-noise-processor": () =>
+    Launch(whiteNoiseProcessorWorkletUrl, "white-noise-processor", options),
+  "multi-wave-osc-processor": () =>
+    Launch(
+      multiWaveOscProcessorWorkletUrl,
+      "multi-wave-osc-processor",
+      options
+    ),
+};
+
+void scene["white-noise-processor"]();

@@ -1,13 +1,8 @@
-import { SpectrumAnalyser } from "./lib/SpectrumAnalyser";
-import { addAudioWorkletModule } from "./lib/utils/addAudioWorkletModule";
-import { createAudioContext } from "./lib/utils/createAudioContext";
-import { createAudioWorkletNode } from "./lib/utils/createAudioWorkletNode";
-import { getAudioWorklet } from "./lib/utils/getAudioWorklet";
-export { addAudioWorkletModule } from "./lib/utils/addAudioWorkletModule";
-export { connectAudioWorkletNode } from "./lib/utils/connectAudioWorkletNode";
-export { createAudioContext } from "./lib/utils/createAudioContext";
-export { createAudioWorkletNode } from "./lib/utils/createAudioWorkletNode";
-export { getAudioWorklet } from "./lib/utils/getAudioWorklet";
+import { createAudioContext } from "./lib/AudioContext/createAudioContext";
+import { addModuleToAudioWorklet } from "./lib/AudioWorklet/addModuleToAudioWorklet";
+import { getAudioWorklet } from "./lib/AudioWorklet/getAudioWorklet";
+import { createAudioWorkletNode } from "./lib/AudioWorkletNode/createAudioWorkletNode";
+import { SpectrumAnalyser } from "./ui/SpectrumAnalyser";
 
 export function Launch(
   moduleURL: string | URL,
@@ -65,7 +60,7 @@ export function Launch(
       // ---- Canvas
       document.body.appendChild(cv);
 
-      await addAudioWorkletModule(audioWorklet, moduleURL, workletOptions);
+      await addModuleToAudioWorklet(audioWorklet, moduleURL, workletOptions);
 
       master = audioContext.createGain();
 
@@ -81,22 +76,16 @@ export function Launch(
       spectrum = SpectrumAnalyser.createSpectrumAnalyser(
         audioContext,
         master,
-        cv
-        // {
-        //   mode: "LR",
-        //   fftSize: 32768,
-        //   minDecibels: -120.0,
-        //   maxDecibels: 12.0,
-        //   smoothingTimeConstant: 0.0,
-        //   persistence: 0.5,
-        // }
+        cv,
+        {
+          mode: "LR", // "M" or "LR"
+          fftSize: 32768,
+          minDecibels: -120.0,
+          maxDecibels: 12.0,
+          smoothingTimeConstant: 0.0, // “integration time 0ms”
+          persistence: 0.5,
+        }
       );
-      spectrum.setFFTSize(32768);
-      spectrum.setFloor(-120.0);
-      spectrum.setCeiling(12.0);
-      spectrum.setSmoothingTimeConstant(0.0); // “integration time 0ms”
-      spectrum.setPersistence(0.5);
-      spectrum.setMode("LR"); // "M" or "LR"
 
       master.connect(audioContext.destination);
 

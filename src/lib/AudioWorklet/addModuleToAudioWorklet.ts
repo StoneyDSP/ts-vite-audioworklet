@@ -1,4 +1,4 @@
-export async function addAudioWorkletModule(
+export async function addModuleToAudioWorklet(
   audioWorklet: AudioWorklet,
   moduleURL: string | URL,
   options?: WorkletOptions | undefined
