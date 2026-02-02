@@ -9,8 +9,28 @@
     "background_color": "#ffffff",
     "icons": [
         {
-            "src": "static/images/favicon/android-icon-144x144.png",
+            "src": "favicon.ico",
+            "sizes": "256x256",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "static/images/favicon/favicon-48x48.png",
+            "sizes": "48x48",
+            "type": "image/png"
+        },
+        {
+            "src": "static/images/favicon/favicon-144x144.png",
             "sizes": "144x144",
+            "type": "image/png"
+        },
+        {
+            "src": "static/images/favicon/favicon-256x256.png",
+            "sizes": "256x256",
+            "type": "image/png"
+        },
+        {
+            "src": "static/images/favicon/favicon-512x512.png",
+            "sizes": "512x512",
             "type": "image/png"
         }
     ],
