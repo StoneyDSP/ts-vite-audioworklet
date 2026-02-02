@@ -1,0 +1,37 @@
+@font-face {
+    font-family: "GitLab Sans";
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+    /* font-named-instance: "Regular"; */
+    src: url(./gitlab-sans/GitLabSans-9892dc17af892e03de41625c0ee325117a3b8ee4ba6005f3a3eac68510030aed.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: "GitLab Sans";
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: italic;
+    /* font-named-instance: "Regular"; */
+    src: url(./gitlab-sans/GitLabSans-Italic.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: "GitLab Mono";
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+    src: url(./gitlab-mono/GitLabMono.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: "GitLab Mono";
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: italic;
+    src: url(./gitlab-mono/GitLabMono-Italic.woff2) format("woff2")
+}
+
+* {
+    font-variant-ligatures: none
+}
